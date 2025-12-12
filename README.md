@@ -110,17 +110,17 @@ POST /operators/ { "name": "Иван Иванов", "is_active": true, "max_load
 
 2.  Создание источника:
 ```bash
-`POST /sources/ { "name": "Telegram бот" }`
+POST /sources/ { "name": "Telegram бот" }
 ```
 
 3.  Настройка распределения:
 ```bash
-`POST /sources/1/operators/ { "operator_id": 1, "weight": 30 }`
+POST /sources/1/operators/ { "operator_id": 1, "weight": 30 }
 ```
 
 4.  Создание обращения:
 ```bash
-`POST /contacts/ { "lead_external_id": "client123@email.com", "source_id": 1 }`
+POST /contacts/ { "lead_external_id": "client123@email.com", "source_id": 1 }
 ```
 
 Система автоматически распределит обращение между доступными операторами с учётом их весов и текущей нагрузки. При отсутствии доступных операторов обращение будет создано без привязки к оператору.
